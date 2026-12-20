@@ -143,7 +143,14 @@ document.getElementById('victories').textContent = stats['3vs3Victories'] ?? '--
     <h2>${stats.ownedBrawlers}</h2>
   </div>
 </div>
-`;
+<h2>My Brawlers</h2>
+${player.brawlers.map(b => `
+<div class="item">
+  <strong>${b.name}</strong>
+  <p>🏆 ${b.trophies} Trophies</p>
+  <p>⚡ Power ${b.power} | Rank ${b.rank}</p>
+</div>
+`).join('')}`;
 msg.textContent=
 `${player.name} | ${player.tag} | `+
 `${stats.trophies} trophies | `+
