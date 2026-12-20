@@ -145,13 +145,30 @@ document.getElementById('victories').textContent = stats['3vs3Victories'] ?? '--
   </div>
 </div>
 <h2>My Brawlers</h2>
-${player.brawlers.map(b => `
-<div class="item">
-  <strong>${b.name}</strong>
-  <p>🏆 ${b.trophies} Trophies</p>
-  <p>⚡ Power ${b.power} | Rank ${b.rank}</p>
+${player.brawlers
+.sort((a,b) => b.trophies - a.trophies)
+.map(b => `
+<div class="item" style="
+  display:flex;
+  flex-direction:column;
+  gap:12px;
+  padding:22px;
+  margin-bottom:15px;
+  border:1px solid #d6a638;
+  border-radius:18px;
+  background:#1c1c1c;
+">
+  <strong style="font-size:22px;color:#e5b43e;">
+    ${b.name}
+  </strong>
+
+  <div style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;">
+    <span>🏆 ${b.trophies} Trophies</span>
+    <span>⚡ Power ${b.power}</span>
+    <span>🏅 Rank ${b.rank}</span>
+  </div>
 </div>
-`).join('')}`;
+`).join('')}
 msg.textContent=
 `${player.name} | ${player.tag} | `+
 `${stats.trophies} trophies | `+
