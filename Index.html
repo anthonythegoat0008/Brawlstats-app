@@ -1,0 +1,106 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#101010">
+<title>BrawlStats</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#101010;color:#fff;font-family:Arial,sans-serif}
+header{padding:22px 18px;background:#191919;border-bottom:1px solid #38302a;display:flex;align-items:center;justify-content:space-between}
+.logo{font-size:24px;font-weight:900;color:#e7b94e}
+.logo span{color:white}
+.tagline{font-size:11px;color:#aaa;margin-top:4px}
+main{max-width:650px;margin:auto;padding:20px}
+h2{font-size:23px}
+.hero{background:linear-gradient(135deg,#292016,#171717);border:1px solid #9b7330;border-radius:16px;padding:22px;margin-top:12px}
+.hero h1{font-size:29px;margin:0 0 8px}
+.gold{color:#edbd55}
+p{color:#aaa;line-height:1.5}
+input{width:100%;padding:15px;background:#202020;color:white;border:1px solid #66502d;border-radius:9px;font-size:16px;margin:12px 0}
+button{background:#d9a83f;color:#17120a;border:0;padding:14px 18px;border-radius:9px;font-weight:bold;font-size:15px;cursor:pointer}
+button:active{transform:scale(.98)}
+.search{width:100%}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:18px}
+.stat{background:#1b1b1b;border:1px solid #39312a;padding:17px;border-radius:12px}
+.stat small{color:#aaa}
+.stat strong{display:block;font-size:23px;margin-top:9px;color:#edbd55}
+.section{margin-top:28px}
+.item{padding:15px;background:#1b1b1b;border:1px solid #333;border-radius:10px;margin:9px 0;display:flex;justify-content:space-between}
+nav{display:flex;gap:9px;overflow:auto;padding:15px 0}
+nav button{white-space:nowrap;background:#252525;color:white;border:1px solid #444}
+nav button.active{background:#d9a83f;color:#17120a}
+#message{font-size:13px;color:#edbd55;margin-top:12px}
+footer{text-align:center;color:#777;font-size:12px;padding:35px}
+</style>
+</head>
+<body>
+<header>
+ <div>
+  <div class="logo">★ BRAWL<span>STATS</span></div>
+  <div class="tagline">YOUR BRAWL STARS TRACKER</div>
+ </div>
+ <div class="gold">◆</div>
+</header>
+
+<main>
+ <div class="hero">
+  <div class="gold">PLAYER STATISTICS</div>
+  <h1>Welcome to <span class="gold">BrawlStats.</span></h1>
+  <p>Track your progress. Explore your stats. Become a better brawler.</p>
+ </div>
+
+ <div class="section">
+  <h2>Find a player</h2>
+  <p>Enter a Brawl Stars player tag to look up a profile.</p>
+  <input id="tag" placeholder="Player tag (example: #ABC123)">
+  <button class="search" onclick="lookup()">SEARCH PLAYER →</button>
+  <div id="message">Live player lookup will be connected in a future update.</div>
+ </div>
+
+ <div class="section">
+  <h2>Explore BrawlStats</h2>
+  <nav>
+   <button class="active" onclick="showTab('overview',this)">Overview</button>
+   <button onclick="showTab('brawlers',this)">Brawlers</button>
+   <button onclick="showTab('battles',this)">Battles</button>
+   <button onclick="showTab('progress',this)">Progress</button>
+  </nav>
+  <div id="content">
+   <div class="grid">
+    <div class="stat"><small>🏆 Trophies</small><strong>--</strong></div>
+    <div class="stat"><small>⭐ Highest trophies</small><strong>--</strong></div>
+    <div class="stat"><small>⚔️ 3v3 victories</small><strong>--</strong></div>
+    <div class="stat"><small>👥 Club</small><strong>--</strong></div>
+   </div>
+   <p>Search for a player to get started. No player data is loaded yet.</p>
+  </div>
+ </div>
+</main>
+
+<footer>BRAWLSTATS • FAN-MADE PROJECT<br>Not affiliated with Supercell.</footer>
+
+<script>
+function lookup(){
+ const tag=document.getElementById('tag').value.trim();
+ const msg=document.getElementById('message');
+ if(!tag){msg.textContent='Please enter a player tag first.';return;}
+ msg.textContent='Player tag saved: '+tag+'. Live API connection is not set up yet.';
+}
+function showTab(tab,btn){
+ document.querySelectorAll('nav button').forEach(b=>b.classList.remove('active'));
+ btn.classList.add('active');
+ const content=document.getElementById('content');
+ const pages={
+ overview:'<h2>Player Overview</h2><p>Player statistics will appear here when the live API is connected.</p>',
+ brawlers:'<h2>My Brawlers</h2><p>Your brawler collection and individual statistics will appear here.</p>',
+ battles:'<h2>Battle History</h2><p>Your recent battles and results will appear here.</p>',
+ progress:'<h2>Trophy Progress</h2><p>Your trophy history and progress charts will appear here.</p>'
+ };
+ content.innerHTML=pages[tab];
+}
+</script>
+</body>
+</html>
