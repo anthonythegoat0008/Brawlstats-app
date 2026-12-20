@@ -106,7 +106,8 @@ async function lookup(){
 
     const player=result.data;
 const stats=player.stats;
-document.getElementById('trophies').textContent = stats.trophies ?? '--';
+window.currentPlayer=player;
+   document.getElementById('trophies').textContent = stats.trophies ?? '--';
 document.getElementById('highest').textContent = stats.highestTrophies ?? '--';
 document.getElementById('victories').textContent = stats['3vs3Victories'] ?? '--';
    document.getElementById('content').innerHTML = `
@@ -165,7 +166,7 @@ function showTab(tab,btn){
  const content=document.getElementById('content');
  const pages={
  overview:'<h2>Player Overview</h2><p>Player statistics will appear here when the live API is connected.</p>',
- brawlers:'<h2>My Brawlers</h2><p>Your brawler collection and individual statistics will appear here.</p>',
+ brawlers: `<h2>My Brawlers</h2>${window.currentPlayer.brawlers.map(b => `<div class="item"><strong>${b.name}</strong><p>🏆 ${b.trophies} Trophies</p><p>⚡ Power ${b.power} | Rank ${b.rank}</p></div>`).join('')}`,
  battles:'<h2>Battle History</h2><p>Your recent battles and results will appear here.</p>',
  progress:'<h2>Trophy Progress</h2><p>Your trophy history and progress charts will appear here.</p>'
  };
