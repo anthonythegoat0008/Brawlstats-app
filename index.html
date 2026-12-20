@@ -105,11 +105,12 @@ async function lookup(){
     }
 
     const player=result.data;
+const stats=player.stats;
 
-    msg.textContent=
-      `${player.name} | ${player.tag} | `+
-      `${player.trophies} trophies | `+
-      `Highest: ${player.highestTrophies}`;
+msg.textContent=
+`${player.name} | ${player.tag} | `+
+`${stats.trophies} trophies | `+
+`Highest: ${stats.highestTrophies}`;
   }catch(error){
     msg.textContent='Error: '+error.message;
   }
