@@ -106,7 +106,41 @@ async function lookup(){
 
     const player=result.data;
 const stats=player.stats;
+document.getElementById('content').innerHTML = `
+<h2>Player Overview</h2>
 
+<div class="grid">
+  <div class="stat">
+    <small>🏆 Trophies</small>
+    <h2>${stats.trophies}</h2>
+  </div>
+
+  <div class="stat">
+    <small>⭐ Highest Trophies</small>
+    <h2>${stats.highestTrophies}</h2>
+  </div>
+
+  <div class="stat">
+    <small>⚔️ 3v3 Victories</small>
+    <h2>${stats['3vs3Victories']}</h2>
+  </div>
+
+  <div class="stat">
+    <small>🥇 Solo Victories</small>
+    <h2>${stats.soloVictories}</h2>
+  </div>
+
+  <div class="stat">
+    <small>🤝 Duo Victories</small>
+    <h2>${stats.duoVictories}</h2>
+  </div>
+
+  <div class="stat">
+    <small>👥 Brawlers Owned</small>
+    <h2>${stats.ownedBrawlers}</h2>
+  </div>
+</div>
+`;
 msg.textContent=
 `${player.name} | ${player.tag} | `+
 `${stats.trophies} trophies | `+
