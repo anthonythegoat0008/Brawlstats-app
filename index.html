@@ -178,6 +178,38 @@ msg.textContent=
   }
 }
 function showTab(tab,btn){
+  document.querySelectorAll('nav button')
+    .forEach(b=>b.classList.remove('active'));
+
+  btn.classList.add('active');
+
+  const content=document.getElementById('content');
+
+  if(tab==='brawlers'){
+    if(!window.currentPlayer){
+      content.innerHTML='<h2>My Brawlers</h2><p>Search for a player first!</p>';
+      return;
+    }
+
+    content.innerHTML='<h2>My Brawlers</h2>'+
+      window.currentPlayer.brawlers.map(b=>
+        `<div class="item">
+          <strong>${b.name}</strong>
+          <p>🏆 ${b.trophies} Trophies</p>
+          <p>⚡ Power ${b.power} | Rank ${b.rank}</p>
+        </div>`
+      ).join('');
+    return;
+  }
+
+  if(tab==='overview'){
+    content.innerHTML='<h2>Overview</h2><p>Search for a player to see statistics.</p>';
+  }else if(tab==='battles'){
+    content.innerHTML='<h2>Battle History</h2><p>Coming soon!</p>';
+  }else if(tab==='progress'){
+    content.innerHTML='<h2>Trophy Progress</h2><p>Coming soon!</p>';
+  }
+}
  document.querySelectorAll('nav button').forEach(b=>b.classList.remove('active'));
  btn.classList.add('active');
  const content=document.getElementById('content');
