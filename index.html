@@ -106,7 +106,10 @@ async function lookup(){
 
     const player=result.data;
 const stats=player.stats;
-document.getElementById('content').innerHTML = `
+document.getElementById('trophies').textContent = stats.trophies ?? '--';
+document.getElementById('highest').textContent = stats.highestTrophies ?? '--';
+document.getElementById('victories').textContent = stats['3vs3Victories'] ?? '--';
+   document.getElementById('content').innerHTML = `
 <h2>Player Overview</h2>
 
 <div class="grid">
